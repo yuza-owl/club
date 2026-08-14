@@ -49,7 +49,7 @@ button { font: inherit; }
 .nav {
   position: relative; width: calc(100% - 32px); max-width: 1280px; height: 160px; margin-inline: auto; padding-inline: 24px;
   display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 16px;
-  border-radius: 80px; background: #171921e8; box-shadow: 0 20px 42px #0004;
+  border-radius: 40px; background: #171921e8; box-shadow: 0 20px 42px #0004;
   transition: width .35s ease, max-width .35s ease, height .35s ease, padding .35s ease, border-radius .35s ease, background-color .35s ease, box-shadow .35s ease;
 }
 .nav__brand { position: relative; z-index: 2; display: grid; place-items: center; }
@@ -75,36 +75,42 @@ button { font: inherit; }
 }
 .nav-bar.is-scrolled .nav__brand img { height: 56px; }
 .nav-bar.is-scrolled .nav__links { top: 100%; }
-.hero__content { padding-top: clamp(190px, 22.7vw, 435px); }
+.hero__content {
+  display: grid; grid-template-columns: minmax(0, max-content); justify-content: start; justify-items: center;
+  padding-top: clamp(190px, 22.7vw, 435px);
+}
 .hero__title-line { display: flex; align-items: center; gap: 22px; }
 .hero h1, .courses__cta strong { margin: 0; font: 400 clamp(74px, 9.1vw, 175px)/.8 "Rustic Delight", Georgia, serif; }
 .hero__title-line p { margin: 22px 0 0; font-size: clamp(18px, 1.65vw, 31px); line-height: 1.1; }
 .hero__title-line strong { color: var(--gold); }
-.hero__carousel { width: 330px; margin: clamp(70px, 8vw, 145px) 0 0 21%; }
+.hero__carousel { width: min(520px, 100%); margin: clamp(70px, 8vw, 145px) auto 0; }
 .hero__messages { display: grid; }
 .hero__lead {
-  grid-area: 1 / 1; align-self: center; margin: 0; text-align: center; width: 330px;
-  font-size: clamp(18px, 1.48vw, 28px); line-height: 1.25;
+  grid-area: 1 / 1; align-self: center; width: 100%; margin: 0; text-align: center;
+  font-size: clamp(29px, 2.4vw, 46px); line-height: 1.2;
   opacity: 0; visibility: hidden; transform: translateY(8px);
   transition: opacity .45s ease, transform .45s ease, visibility .45s;
 }
 .hero__lead.is-active { opacity: 1; visibility: visible; transform: translateY(0); }
-.hero .hero__dots { margin-left: 0; }
-.hero .button { margin: clamp(42px, 5vw, 90px) 0 0 15%; }
+.hero .hero__dots { justify-content: center; margin-left: 0; }
+.hero .button {
+  display: flex; width: max-content; min-height: 66px; margin: clamp(42px, 5vw, 90px) auto 0; padding-inline: 42px;
+  font-size: clamp(20px, 1.55vw, 30px);
+}
 .dots { display: flex; justify-content: center; gap: 13px; margin-top: 26px; }
 .dots i { width: 13px; height: 13px; border-radius: 50%; background: #d4d4d4; }
 .dots i:first-child { width: 42px; border-radius: 12px; background: var(--green); }
 .dots--light i { background: #ffffff5c; }
 .dots--light i:first-child { width: 13px; background: var(--gold); }
 .hero__dots button {
-  width: 13px; height: 13px; padding: 0; border: 0; border-radius: 50%;
+  width: 11px; height: 11px; padding: 0; border: 0; border-radius: 50%;
   background: #ffffff5c; cursor: pointer; transition: background-color .25s, transform .25s;
 }
 .hero__dots button:hover, .hero__dots button:focus-visible { transform: scale(1.2); outline: 2px solid #fff; outline-offset: 3px; }
 .hero__dots button.is-active { background: var(--gold); }
 
 .salary {
-  min-height: min(36.46vw, 700px); position: relative; display: grid; place-items: center; overflow: hidden;
+  min-height: min(29.17vw, 560px); position: relative; display: grid; place-items: center; overflow: hidden;
   color: #fff; background: url("LINKS/2-SEÇÃO2.png") center/cover no-repeat;
 }
 .salary__content { text-align: center; position: relative; z-index: 1; }
@@ -120,7 +126,7 @@ button { font: inherit; }
 .salary__card b { color: var(--gold); font-size: clamp(75px, 8.2vw, 157px); line-height: .8; }
 .salary__rocket { position: absolute; width: clamp(110px, 14vw, 270px); z-index: 2; }
 .salary__rocket--left {
-  width: clamp(220px, 28vw, 540px); left: 0; top: 50%;
+  width: clamp(66px, 8.4vw, 162px); left: 0; top: 50%;
   transform: translate(-52%, -50%);
 }
 .salary__rocket--right { right: 0; bottom: -5%; }
@@ -192,8 +198,15 @@ button { font: inherit; }
 
 .features { min-height: min(48vw, 920px); padding: 7vw 0 4vw; text-align: center; background: #eeeeed; overflow: hidden; }
 .features h2 { margin-bottom: 5vw; }
-.features__track { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4vw; width: 105%; margin-left: 0; text-align: left; }
+.features__carousel { --feature-gap: 4vw; position: relative; }
+.features__viewport { overflow: hidden; }
+.features__track {
+  display: flex; gap: var(--feature-gap); text-align: left;
+  transition: transform .55s ease-in-out; will-change: transform;
+}
+.features__track.is-jumping { transition: none; }
 .feature-card {
+  flex: 0 0 calc((100% - (2 * var(--feature-gap))) / 3);
   min-height: 365px; padding: 54px; position: relative; overflow: hidden; border-radius: 52px;
   color: var(--green); background: #f8f8f8;
   transition: color .35s ease, background-color .35s ease, transform .35s ease, box-shadow .35s ease;
@@ -213,6 +226,17 @@ button { font: inherit; }
 .feature-card h3 { margin: 0 0 23px; font-size: clamp(20px, 1.75vw, 34px); }
 .feature-card h3 em { font: 400 1.3em "Rustic Delight", Georgia, serif; }
 .feature-card p { width: 88%; margin: 0; font-size: clamp(14px, 1.1vw, 21px); line-height: 1.2; }
+.features__arrow {
+  width: 54px; height: 54px; padding: 0; position: absolute; z-index: 2; top: 50%;
+  display: grid; place-items: center; border: 0; border-radius: 50%; color: #fff; background: var(--green);
+  box-shadow: 0 8px 20px #0b514a40; cursor: pointer; transform: translateY(-50%);
+  transition: transform .2s ease, filter .2s ease;
+}
+.features__arrow:hover { filter: brightness(1.08); transform: translateY(-50%) scale(1.07); }
+.features__arrow:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+.features__arrow span { font-size: 28px; line-height: 1; }
+.features__arrow--previous { left: -27px; }
+.features__arrow--next { right: -27px; }
 .features .button { margin-top: 3vw; }
 
 .courses {
@@ -295,17 +319,17 @@ button { font: inherit; }
   .hero__content { position: relative; z-index: 1; padding-top: 235px; }
   .hero__title-line { display: block; }
   .hero__title-line p { margin-top: 24px; }
-  .hero__carousel { width: 280px; margin: 70px 0 0; }
-  .hero__lead { width: 280px; text-align: left; }
-  .hero .hero__dots { justify-content: flex-start; }
-  .hero .button { margin: 55px 0 0; }
-  .salary { min-height: 500px; }
+  .hero__carousel { width: min(100%, 360px); margin: 70px auto 0; }
+  .hero__lead { width: 100%; text-align: center; }
+  .hero .hero__dots { justify-content: center; }
+  .hero .button { min-height: 54px; margin: 55px auto 0; padding-inline: 30px; }
+  .salary { min-height: 400px; }
   .salary__card-wrap { width: 100%; }
   .salary__card { padding: 20px 15px; gap: 10px; border-radius: 28px; }
   .salary__card p { font-size: 11px; }
   .salary__card b { font-size: 64px; }
   .salary__rocket { width: 100px; }
-  .salary__rocket--left { width: 200px; left: 0; transform: translate(-52%, -50%); }
+  .salary__rocket--left { width: 60px; left: 0; transform: translate(-52%, -50%); }
   .structure { min-height: 800px; padding-block: 75px; }
   .structure__grid { grid-template-columns: 1fr; gap: 45px; }
   .structure__copy p br { display: none; }
@@ -325,8 +349,12 @@ button { font: inherit; }
   .accordion__item button { padding: 18px 20px; }
   .accordion__item p { margin: -6px 20px 20px; }
   .features { min-height: 0; padding: 75px 0; }
-  .features__track { width: 100%; grid-template-columns: 1fr; gap: 20px; }
+  .features__carousel { --feature-gap: 20px; }
+  .feature-card { flex-basis: 100%; }
   .feature-card { min-height: 250px; padding: 34px; border-radius: 30px; }
+  .features__arrow { width: 46px; height: 46px; }
+  .features__arrow--previous { left: -10px; }
+  .features__arrow--next { right: -10px; }
   .features .button { margin-top: 32px; }
   .courses { min-height: 1160px; padding-top: 75px; }
   .courses__grid { height: auto; display: flex; flex-direction: column; gap: 12px; }
@@ -346,6 +374,7 @@ button { font: inherit; }
   .gallery__slides img { transition: none; transform: none; }
   .course-card, .course-card::after, .course-card img, .course-card h3 { transition: none; }
   .feature-card, .feature-card::after { transition: none; }
+  .features__track { transition: none; }
 }
 
 @media (max-width: 430px) {

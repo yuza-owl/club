@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="CLUB — Centro de Línguas da Ulbra." />
     <title>CLUB | Centro de Línguas da Ulbra</title>
-    <link rel="stylesheet" href="styles.css?v=17" />
+    <link rel="stylesheet" href="styles.css?v=18" />
   </head>
   <body>
     <header class="hero" id="home">
@@ -134,19 +134,33 @@
       <section class="features" aria-labelledby="features-title">
         <div class="shell">
           <h2 id="features-title">O que você encontra aqui</h2>
-          <div class="features__track">
-            <article class="feature-card">
-              <h3>Material <em>Cambridge</em></h3>
-              <p>Livros da Cambridge, referência internacional em ensino de inglês, atualizados com as variações mais recentes do idioma.</p>
-            </article>
-            <article class="feature-card">
-              <h3>Professores <em>qualificados</em></h3>
-              <p>Formados em Letras, com especialização, mestrado ou doutorado.</p>
-            </article>
-            <article class="feature-card">
-              <h3><em>Conversação</em></h3>
-              <p>Abordagem comunicativa: você pratica o idioma desde a primeira aula.</p>
-            </article>
+          <div class="features__carousel" aria-label="Diferenciais do CLUB" aria-roledescription="carrossel">
+            <div class="features__viewport">
+              <div class="features__track" aria-live="polite">
+                <article class="feature-card">
+                  <h3>Material <em>Cambridge</em></h3>
+                  <p>Livros da Cambridge, referência internacional em ensino de inglês, atualizados com as variações mais recentes do idioma.</p>
+                </article>
+                <article class="feature-card">
+                  <h3>Professores <em>qualificados</em></h3>
+                  <p>Formados em Letras, com especialização, mestrado ou doutorado.</p>
+                </article>
+                <article class="feature-card">
+                  <h3><em>Conversação</em></h3>
+                  <p>Abordagem comunicativa: você pratica o idioma desde a primeira aula.</p>
+                </article>
+                <article class="feature-card">
+                  <h3>Eventos <em>temáticos</em></h3>
+                  <p>Pra praticar inglês fora da sala de aula, com outros alunos da Ulbra.</p>
+                </article>
+              </div>
+            </div>
+            <button class="features__arrow features__arrow--previous" type="button" aria-label="Mostrar diferenciais anteriores">
+              <span aria-hidden="true">&#8592;</span>
+            </button>
+            <button class="features__arrow features__arrow--next" type="button" aria-label="Mostrar próximos diferenciais">
+              <span aria-hidden="true">&#8594;</span>
+            </button>
           </div>
           <a class="button button--green" href="#">Inscreva-se</a>
         </div>
@@ -197,6 +211,6 @@
       </div>
     </footer>
 
-    <script src="script.js?v=7"></script>
+    <script src="script.js?v=8"></script>
   </body>
 </html>

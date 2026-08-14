@@ -200,6 +200,99 @@ if (gallery && gallerySlides.length > 1) {
   startGallery();
 }
 
+const featuresCarousel = document.querySelector('.features__carousel');
+const featuresTrack = featuresCarousel?.querySelector('.features__track');
+const originalFeatureCards = featuresTrack ? [...featuresTrack.children] : [];
+const previousFeatureButton = featuresCarousel?.querySelector('.features__arrow--previous');
+const nextFeatureButton = featuresCarousel?.querySelector('.features__arrow--next');
+let featurePosition = 0;
+let featureCloneCount = 0;
+let featureTimer;
+
+const visibleFeatureCards = () => window.matchMedia('(max-width: 800px)').matches ? 1 : 3;
+
+const updateFeatureAccessibility = () => {
+  const firstVisible = (featurePosition - featureCloneCount + originalFeatureCards.length) % originalFeatureCards.length;
+  const visibleCards = visibleFeatureCards();
+
+  originalFeatureCards.forEach((card, index) => {
+    const distance = (index - firstVisible + originalFeatureCards.length) % originalFeatureCards.length;
+    card.setAttribute('aria-hidden', String(distance >= visibleCards));
+  });
+};
+
+const setFeaturePosition = (animate = true) => {
+  const targetCard = featuresTrack?.children[featurePosition];
+  if (!targetCard) return;
+
+  featuresTrack.classList.toggle('is-jumping', !animate);
+  featuresTrack.style.transform = `translateX(-${targetCard.offsetLeft}px)`;
+  updateFeatureAccessibility();
+
+  if (!animate) requestAnimationFrame(() => featuresTrack.classList.remove('is-jumping'));
+};
+
+const moveFeatures = (step) => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const currentCard = (featurePosition - featureCloneCount + originalFeatureCards.length) % originalFeatureCards.length;
+    const nextCard = (currentCard + step + originalFeatureCards.length) % originalFeatureCards.length;
+    featurePosition = featureCloneCount + nextCard;
+    setFeaturePosition(false);
+    return;
+  }
+
+  featurePosition += step;
+  setFeaturePosition();
+};
+
+const stopFeaturesCarousel = () => window.clearInterval(featureTimer);
+
+const startFeaturesCarousel = () => {
+  stopFeaturesCarousel();
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  featureTimer = window.setInterval(() => moveFeatures(1), 5000);
+};
+
+if (featuresCarousel && featuresTrack && originalFeatureCards.length > 1) {
+  featureCloneCount = Math.min(3, originalFeatureCards.length);
+  const leadingCards = originalFeatureCards.slice(-featureCloneCount).map((card) => card.cloneNode(true));
+  const trailingCards = originalFeatureCards.slice(0, featureCloneCount).map((card) => card.cloneNode(true));
+
+  [...leadingCards, ...trailingCards].forEach((card) => card.setAttribute('aria-hidden', 'true'));
+  leadingCards.reverse().forEach((card) => featuresTrack.prepend(card));
+  trailingCards.forEach((card) => featuresTrack.append(card));
+
+  featurePosition = featureCloneCount;
+  setFeaturePosition(false);
+
+  featuresTrack.addEventListener('transitionend', (event) => {
+    if (event.propertyName !== 'transform') return;
+    if (featurePosition >= featureCloneCount + originalFeatureCards.length) {
+      featurePosition -= originalFeatureCards.length;
+      setFeaturePosition(false);
+    } else if (featurePosition < featureCloneCount) {
+      featurePosition += originalFeatureCards.length;
+      setFeaturePosition(false);
+    }
+  });
+
+  previousFeatureButton?.addEventListener('click', () => moveFeatures(-1));
+  nextFeatureButton?.addEventListener('click', () => moveFeatures(1));
+
+  featuresCarousel.addEventListener('keydown', (event) => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    moveFeatures(event.key === 'ArrowRight' ? 1 : -1);
+  });
+
+  featuresCarousel.addEventListener('mouseenter', stopFeaturesCarousel);
+  featuresCarousel.addEventListener('mouseleave', startFeaturesCarousel);
+  featuresCarousel.addEventListener('focusin', stopFeaturesCarousel);
+  featuresCarousel.addEventListener('focusout', startFeaturesCarousel);
+  window.addEventListener('resize', () => setFeaturePosition(false));
+  startFeaturesCarousel();
+}
+
 document.querySelectorAll('a[href="#"]').forEach((link) => {
   link.addEventListener('click', (event) => event.preventDefault());
 });
