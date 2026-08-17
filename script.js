@@ -208,16 +208,17 @@ const nextFeatureButton = featuresCarousel?.querySelector('.features__arrow--nex
 let featurePosition = 0;
 let featureCloneCount = 0;
 let featureTimer;
+let featureIsMoving = false;
+const featureReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 const visibleFeatureCards = () => window.matchMedia('(max-width: 800px)').matches ? 1 : 3;
 
 const updateFeatureAccessibility = () => {
-  const firstVisible = (featurePosition - featureCloneCount + originalFeatureCards.length) % originalFeatureCards.length;
   const visibleCards = visibleFeatureCards();
 
-  originalFeatureCards.forEach((card, index) => {
-    const distance = (index - firstVisible + originalFeatureCards.length) % originalFeatureCards.length;
-    card.setAttribute('aria-hidden', String(distance >= visibleCards));
+  [...featuresTrack.children].forEach((card, index) => {
+    const isVisible = index >= featurePosition && index < featurePosition + visibleCards;
+    card.setAttribute('aria-hidden', String(!isVisible));
   });
 };
 
@@ -229,11 +230,14 @@ const setFeaturePosition = (animate = true) => {
   featuresTrack.style.transform = `translateX(-${targetCard.offsetLeft}px)`;
   updateFeatureAccessibility();
 
-  if (!animate) requestAnimationFrame(() => featuresTrack.classList.remove('is-jumping'));
+  if (!animate) {
+    void featuresTrack.offsetWidth;
+    featuresTrack.classList.remove('is-jumping');
+  }
 };
 
 const moveFeatures = (step) => {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (featureReducedMotion.matches) {
     const currentCard = (featurePosition - featureCloneCount + originalFeatureCards.length) % originalFeatureCards.length;
     const nextCard = (currentCard + step + originalFeatureCards.length) % originalFeatureCards.length;
     featurePosition = featureCloneCount + nextCard;
@@ -241,16 +245,40 @@ const moveFeatures = (step) => {
     return;
   }
 
+  if (featureIsMoving) return;
+
+  featureIsMoving = true;
   featurePosition += step;
   setFeaturePosition();
 };
 
-const stopFeaturesCarousel = () => window.clearInterval(featureTimer);
+const stopFeaturesCarousel = () => {
+  window.clearInterval(featureTimer);
+  featureTimer = undefined;
+  featuresTrack?.setAttribute('aria-live', 'polite');
+};
 
 const startFeaturesCarousel = () => {
   stopFeaturesCarousel();
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (featureReducedMotion.matches) return;
+  featuresTrack?.setAttribute('aria-live', 'off');
   featureTimer = window.setInterval(() => moveFeatures(1), 5000);
+};
+
+const resumeFeaturesCarousel = () => {
+  if (featuresCarousel?.matches(':hover, :focus-within')) return;
+  startFeaturesCarousel();
+};
+
+const handleFeatureMotionPreference = () => {
+  if (featureReducedMotion.matches) {
+    stopFeaturesCarousel();
+    featureIsMoving = false;
+    setFeaturePosition(false);
+    return;
+  }
+
+  resumeFeaturesCarousel();
 };
 
 if (featuresCarousel && featuresTrack && originalFeatureCards.length > 1) {
@@ -266,7 +294,7 @@ if (featuresCarousel && featuresTrack && originalFeatureCards.length > 1) {
   setFeaturePosition(false);
 
   featuresTrack.addEventListener('transitionend', (event) => {
-    if (event.propertyName !== 'transform') return;
+    if (event.target !== featuresTrack || event.propertyName !== 'transform') return;
     if (featurePosition >= featureCloneCount + originalFeatureCards.length) {
       featurePosition -= originalFeatureCards.length;
       setFeaturePosition(false);
@@ -274,6 +302,11 @@ if (featuresCarousel && featuresTrack && originalFeatureCards.length > 1) {
       featurePosition += originalFeatureCards.length;
       setFeaturePosition(false);
     }
+    featureIsMoving = false;
+  });
+
+  featuresTrack.addEventListener('transitioncancel', (event) => {
+    if (event.target === featuresTrack && event.propertyName === 'transform') featureIsMoving = false;
   });
 
   previousFeatureButton?.addEventListener('click', () => moveFeatures(-1));
@@ -286,10 +319,14 @@ if (featuresCarousel && featuresTrack && originalFeatureCards.length > 1) {
   });
 
   featuresCarousel.addEventListener('mouseenter', stopFeaturesCarousel);
-  featuresCarousel.addEventListener('mouseleave', startFeaturesCarousel);
+  featuresCarousel.addEventListener('mouseleave', resumeFeaturesCarousel);
   featuresCarousel.addEventListener('focusin', stopFeaturesCarousel);
-  featuresCarousel.addEventListener('focusout', startFeaturesCarousel);
-  window.addEventListener('resize', () => setFeaturePosition(false));
+  featuresCarousel.addEventListener('focusout', resumeFeaturesCarousel);
+  window.addEventListener('resize', () => {
+    featureIsMoving = false;
+    setFeaturePosition(false);
+  });
+  featureReducedMotion.addEventListener('change', handleFeatureMotionPreference);
   startFeaturesCarousel();
 }
 

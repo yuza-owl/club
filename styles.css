@@ -243,7 +243,8 @@ button { font: inherit; }
   min-height: min(85.94vw, 1650px); padding: 7vw 0 0; position: relative; overflow: hidden; color: #fff; text-align: center;
   background: url("LINKS/7-SEÇÃO7.png") center/cover no-repeat;
 }
-.courses h2 { margin: 0 0 5vw; color: var(--gold); font-size: clamp(38px, 4.4vw, 85px); }
+.courses h2 { margin: 0 0 1.5vw; color: var(--gold); font-size: clamp(38px, 4.4vw, 85px); }
+.courses__description { max-width: 980px; margin: 0 auto 4vw; font-size: clamp(16px, 1.35vw, 26px); line-height: 1.5; }
 .courses__grid { height: min(36vw, 550px); display: flex; gap: 12px; align-items: stretch; }
 .course-card {
   flex: 1; min-width: 0; position: relative; overflow: hidden; border-radius: 32px; cursor: pointer;
@@ -276,7 +277,7 @@ button { font: inherit; }
 .courses__cta .button { margin-top: 3vw; }
 .courses__sticker { width: clamp(170px, 17vw, 325px); aspect-ratio: 1; position: absolute; right: max(48px, 4vw); bottom: max(32px, 2vw); z-index: 2; display: grid; place-items: center; border-radius: 50%; background: var(--green); transform: rotate(10deg); box-shadow: 0 22px 34px #2734515e; }
 .courses__sticker img { width: 68%; position: absolute; top: -48%; left: 10%; }
-.courses__sticker p { margin-top: 28%; font-size: clamp(14px, 1.5vw, 28px); font-weight: 900; line-height: 1.05; }
+.courses__sticker p { width: 82%; margin: 0; font-size: clamp(16px, 1.55vw, 29px); font-weight: 900; line-height: 1.05; text-align: center; transform: rotate(5deg); }
 
 .footer { min-height: min(41.67vw, 800px); padding: 7vw 0 4vw; color: #8f9098; text-align: center; background: url("LINKS/8-SEÇÃO8.png") center/cover no-repeat; }
 .footer__brands { margin: 0 auto 42px; display: flex; justify-content: center; align-items: center; gap: 30px; }
@@ -357,6 +358,8 @@ button { font: inherit; }
   .features__arrow--next { right: -10px; }
   .features .button { margin-top: 32px; }
   .courses { min-height: 1160px; padding-top: 75px; }
+  .courses h2 { margin-bottom: 18px; }
+  .courses__description { margin-bottom: 38px; font-size: 17px; }
   .courses__grid { height: auto; display: flex; flex-direction: column; gap: 12px; }
   .course-card, .course-card.is-active { height: 100px; flex: none; border-radius: 22px; }
   .course-card.is-active { height: 350px; }
